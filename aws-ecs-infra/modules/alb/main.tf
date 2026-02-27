@@ -36,7 +36,7 @@ resource "aws_security_group" "alb_sg" {
   }
 }
 
-# --- Application Load Balancer ---
+# --- Application Load Balancer --
 resource "aws_lb" "main" {
   name               = "${var.project_name}-${var.env}-alb"
   internal           = false
