@@ -29,18 +29,11 @@ This project demonstrates a modern, serverless-first approach to deploying web a
 - **CI/CD**: GitHub Actions for automated testing and deployment
 - **Security**: IAM roles for authentication, no hardcoded credentials
 
-### Live Demo
+### Demo status
 
-**[https://volodymyr-diadechko.online](https://volodymyr-diadechko.online)**
+The environment is **currently not running**. It was deployed to production on a custom domain (`volodymyr-diadechko.online`, HTTPS via ACM) and later taken down to avoid ongoing AWS costs (ALB + Fargate); that domain is no longer active.
 
-Experience the application live! The demo is running on AWS ECS Fargate with production-grade infrastructure, secured with HTTPS via ACM certificate, and accessible through a custom domain.
-
-**Domain Configuration:**
-
-- **Domain**: `volodymyr-diadechko.online`
-- **SSL/TLS**: Managed by AWS Certificate Manager (ACM)
-- **HTTPS**: Enabled and enforced
-- **DNS**: Configured via Route 53 (or your DNS provider)
+Everything needed to bring it back is in this repo: point `domain_name` at a Route 53 hosted zone and push to `main` - the GitHub Actions pipeline recreates the infrastructure and deploys the app (see [Getting Started](#getting-started)).
 
 ### Key Features
 
@@ -57,7 +50,7 @@ Experience the application live! The demo is running on AWS ECS Fargate with pro
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
 │                           INTERNET USERS                                │
-│                   (https://volodymyr-diadechko.online)                  │
+│                      (https://<your-domain>)                            │
 └───────────────────────────────────┬─────────────────────────────────────┘
                                     │
                                     ▼
@@ -364,7 +357,7 @@ The application uses the following environment variables:
 
 The application is configured to use a custom domain with HTTPS:
 
-- **Production Domain**: `volodymyr-diadechko.online`
+- **Domain**: set with the `domain_name` variable (originally `volodymyr-diadechko.online`, no longer active)
 - **SSL Certificate**: Managed by AWS Certificate Manager (ACM)
 - **HTTPS**: Automatically enabled and enforced
 
