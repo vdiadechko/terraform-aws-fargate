@@ -1,6 +1,6 @@
 # AWS ECS Fargate Todo Application
 
-![Build Status](https://github.com/Cumen0/terraform-aws-fargate/actions/workflows/deploy.yml/badge.svg)
+![Build Status](https://github.com/vdiadechko/terraform-aws-fargate/actions/workflows/deploy.yml/badge.svg)
 
 A production-ready, cloud-native To-Do application deployed on AWS ECS Fargate with infrastructure-as-code using Terraform. This monorepo contains both the application code and the complete infrastructure definition.
 
